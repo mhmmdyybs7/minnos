@@ -1,0 +1,2 @@
+# minnos
+Minnoş Bebiş
