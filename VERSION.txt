@@ -1,0 +1,14 @@
+Minnoş 1.0.0
+Derleme tarihi: 20.07.2026
+
+İlk sürüm özellikleri:
+- Bebek profili ve otomatik yaş hesaplama
+- Aktif uyku sayacı ve tamamlanmış uyku kayıtları
+- Aktif emzirme sayacı ve meme tarafı kaydı
+- Bez, süt, yemek, su ve serbest not kayıtları
+- Bugünün özeti ve kronolojik günlük akış
+- Tarihe göre geçmiş kayıtları görüntüleme
+- Tüm kayıtları düzenleme ve silme
+- JSON yedek indirme ve geri yükleme
+- IndexedDB veri saklama ve localStorage yedek mekanizması
+- iPhone ana ekranına ekleme ve çevrimdışı çalışma

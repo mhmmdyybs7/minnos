@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff7fa" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Minnoş" />
+  <meta name="description" content="Bebeğinizin uyku, beslenme, bez ve günlük bakım kayıtlarını kolayca takip edin." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Minnoş</title>
+</head>
+<body>
+  <div id="app" class="app-shell" aria-live="polite">
+    <header class="topbar">
+      <div class="brand-lockup" aria-label="Minnoş">
+        <span class="brand-flower" aria-hidden="true">✿</span>
+        <span class="brand-name">Minnoş</span>
+      </div>
+      <button id="installButton" class="icon-button install-button hidden" type="button" aria-label="Ana ekrana ekle" title="Ana ekrana ekle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0-10 4 4m-4-4L8 7M5 12v7h14v-7"/></svg>
+      </button>
+    </header>
+
+    <main id="mainContent" class="main-content">
+      <section id="todayView" class="view active" data-view="today">
+        <div id="heroCard" class="hero-card">
+          <div class="hero-flower flower-one" aria-hidden="true">✿</div>
+          <div class="hero-flower flower-two" aria-hidden="true">❀</div>
+          <div class="hero-copy">
+            <p id="heroGreeting" class="eyebrow">Bugünün minik özeti</p>
+            <div class="baby-heading">
+              <h1 id="babyNameHeading">Bebeğim</h1>
+              <span id="babyAge" class="age-pill">Profil oluştur</span>
+            </div>
+            <div id="currentState" class="current-state">
+              <span class="state-dot" aria-hidden="true"></span>
+              <div>
+                <strong id="stateTitle">Güne hazır</strong>
+                <span id="stateSubtitle">İlk kaydınızı ekleyin</span>
+              </div>
+            </div>
+          </div>
+          <button id="profileShortcut" class="profile-shortcut" type="button" aria-label="Bebek profilini düzenle">
+            <span id="profileInitial">B</span>
+          </button>
+        </div>
+
+        <section class="section-block" aria-labelledby="quickActionsTitle">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Tek dokunuşla</p>
+              <h2 id="quickActionsTitle">Hızlı kayıt</h2>
+            </div>
+            <span id="todayDateLabel" class="date-label"></span>
+          </div>
+
+          <div class="quick-grid">
+            <button id="sleepAction" class="quick-action primary-action" type="button" data-action="sleep">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 15.4A8 8 0 0 1 8.6 4 8.2 8.2 0 1 0 20 15.4Z"/></svg>
+              </span>
+              <span class="quick-label">
+                <strong id="sleepActionTitle">Uyudu</strong>
+                <small id="sleepActionHint">Uyku başlat</small>
+              </span>
+            </button>
+
+            <button id="breastfeedingAction" class="quick-action" type="button" data-action="breastfeeding">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21c4.5-3 7-6.1 7-10a7 7 0 0 0-14 0c0 3.9 2.5 7 7 10Z"/><path d="M9 10.5c1.5 1 4.5 1 6 0"/></svg>
+              </span>
+              <span class="quick-label">
+                <strong id="breastfeedingActionTitle">Emzirme</strong>
+                <small id="breastfeedingActionHint">Süre tut</small>
+              </span>
+            </button>
+
+            <button class="quick-action" type="button" data-action="diaper">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 6c3 1.5 11 1.5 14 0v9c-1.8 3.8-5 5-7 5s-5.2-1.2-7-5V6Z"/><path d="M5 11c2.5.8 4.5 2.3 7 5 2.5-2.7 4.5-4.2 7-5"/></svg>
+              </span>
+              <span class="quick-label"><strong>Bez</strong><small>Çiş veya kaka</small></span>
+            </button>
+
+            <button class="quick-action" type="button" data-action="bottle">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3Z"/><path d="M9 10h8M9 14h8"/></svg>
+              </span>
+              <span class="quick-label"><strong>Süt</strong><small>Anne sütü / mama</small></span>
+            </button>
+
+            <button class="quick-action" type="button" data-action="meal">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14a7 7 0 0 1-14 0Z"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M16 8c0-2 2-2 2-4"/></svg>
+              </span>
+              <span class="quick-label"><strong>Yemek</strong><small>Öğün ekle</small></span>
+            </button>
+
+            <button class="quick-action" type="button" data-action="water">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></svg>
+              </span>
+              <span class="quick-label"><strong>Su</strong><small>Miktar kaydet</small></span>
+            </button>
+          </div>
+
+          <button class="secondary-action" type="button" data-action="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span>Not ekle</span>
+          </button>
+        </section>
+
+        <section class="section-block" aria-labelledby="summaryTitle">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-kicker">Bugün</p>
+              <h2 id="summaryTitle">Günlük özet</h2>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span class="summary-icon sleep-tone" aria-hidden="true">☾</span>
+              <div><strong id="sleepTotal">0 dk.</strong><span>Toplam uyku</span></div>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon feed-tone" aria-hidden="true">♡</span>
+              <div><strong id="feedTotal">0</strong><span>Beslenme</span></div>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon diaper-tone" aria-hidden="true">◌</span>
+              <div><strong id="diaperTotal">0</strong><span>Bez değişimi</span></div>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon water-tone" aria-hidden="true">♢</span>
+              <div><strong id="waterTotal">0 ml</strong><span>İçilen su</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block timeline-section" aria-labelledby="timelineTitle">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-kicker">Saat saat</p>
+              <h2 id="timelineTitle">Günün akışı</h2>
+            </div>
+            <button id="addPastEventButton" class="text-button" type="button">Geçmiş kayıt</button>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+      </section>
+
+      <section id="historyView" class="view" data-view="history" hidden>
+        <div class="page-heading">
+          <p class="section-kicker">Geriye dönük</p>
+          <h1>Geçmiş</h1>
+          <p>Bir gün seçerek tüm kayıtları ve özetini görüntüleyin.</p>
+        </div>
+        <label class="date-picker-card">
+          <span>Tarih seçin</span>
+          <input id="historyDate" type="date" />
+        </label>
+        <div id="historySummary" class="summary-grid history-summary"></div>
+        <div id="historyTimeline" class="timeline"></div>
+      </section>
+
+      <section id="settingsView" class="view" data-view="settings" hidden>
+        <div class="page-heading">
+          <p class="section-kicker">Kişiselleştirme ve güvenlik</p>
+          <h1>Ayarlar</h1>
+          <p>Profilinizi düzenleyin ve kayıtlarınızın yedeğini alın.</p>
+        </div>
+
+        <form id="profileForm" class="settings-card">
+          <div class="settings-card-heading">
+            <span class="settings-icon" aria-hidden="true">✿</span>
+            <div><h2>Bebek profili</h2><p>Yaş bilgisi otomatik hesaplanır.</p></div>
+          </div>
+          <label class="field">
+            <span>Bebeğin adı</span>
+            <input id="profileName" name="name" type="text" autocomplete="off" maxlength="40" placeholder="Örn. Elif" required />
+          </label>
+          <label class="field">
+            <span>Doğum tarihi</span>
+            <input id="profileBirthDate" name="birthDate" type="date" required />
+          </label>
+          <button class="save-button" type="submit">Profili kaydet</button>
+        </form>
+
+        <section class="settings-card">
+          <div class="settings-card-heading">
+            <span class="settings-icon" aria-hidden="true">⇩</span>
+            <div><h2>Yedekleme</h2><p>Kayıtlar yalnızca bu cihazda saklanır.</p></div>
+          </div>
+          <div class="settings-actions">
+            <button id="exportButton" class="outline-button" type="button">Yedeği indir</button>
+            <label class="outline-button file-button">Yedeği yükle<input id="importInput" type="file" accept="application/json,.json" /></label>
+          </div>
+          <p class="settings-note">Safari verileri silinirse kayıtlar kaybolabilir. Düzenli yedek almanız önerilir.</p>
+        </section>
+
+        <section class="settings-card danger-card">
+          <div class="settings-card-heading">
+            <span class="settings-icon" aria-hidden="true">!</span>
+            <div><h2>Tüm verileri sil</h2><p>Bu işlem geri alınamaz.</p></div>
+          </div>
+          <button id="resetButton" class="danger-button" type="button">Tüm kayıtları sil</button>
+        </section>
+
+        <p class="privacy-note">Minnoş verilerinizi herhangi bir sunucuya göndermez. Kayıtlar bu cihazın tarayıcı depolama alanında tutulur.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Ana menü">
+      <button class="nav-item active" type="button" data-nav="today" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 4l8 6v10h-5v-6H9v6H4V10Z"/></svg>
+        <span>Bugün</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v3M18 4v3M4 9h16M5 6h14v14H5z"/><path d="M8 13h3M13 13h3M8 16h3"/></svg>
+        <span>Geçmiş</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7a7 7 0 0 0-.8-1.9l.9-1.9-2.1-2.1-1.9.9a7 7 0 0 0-1.9-.8L10.5 2h-3l-.7 2a7 7 0 0 0-1.9.8L3 3.9.9 6l.9 1.9A7 7 0 0 0 1 9.8l-2 .7v3l2 .7a7 7 0 0 0 .8 1.9L.9 18l2.1 2.1 1.9-.9a7 7 0 0 0 1.9.8l.7 2h3l.7-2a7 7 0 0 0 1.9-.8l1.9.9L18 18l-.9-1.9a7 7 0 0 0 .8-1.9l2-.7Z" transform="translate(2.5 0) scale(.79)"/></svg>
+        <span>Ayarlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <section id="actionSheet" class="action-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <div>
+        <p id="sheetKicker" class="section-kicker">Yeni kayıt</p>
+        <h2 id="sheetTitle">Kayıt ekle</h2>
+      </div>
+      <button id="closeSheetButton" class="icon-button" type="button" aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form id="actionForm" class="sheet-form"></form>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

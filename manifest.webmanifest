@@ -1,0 +1,16 @@
+{
+  "name": "Minnoş - Bebek Günlük Takibi",
+  "short_name": "Minnoş",
+  "description": "Bebeğinizin uyku, beslenme, bez ve günlük bakım kayıtlarını kolayca takip edin.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff9fb",
+  "theme_color": "#fff7fa",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
